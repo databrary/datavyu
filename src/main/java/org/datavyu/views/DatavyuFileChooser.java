@@ -15,16 +15,28 @@
 package org.datavyu.views;
 
 import org.datavyu.util.ConfigProperties;
+import org.datavyu.util.FileFilters.JSONFilter;
+import org.datavyu.util.FileFilters.OpfFilter;
+import org.datavyu.util.FileFilters.RbFilter;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileFilter;
 import java.awt.*;
 import java.io.File;
+import java.io.FilenameFilter;
 
 
 /**
  * A file chooser to use within Datavyu - overides the general JFileChooser.
  */
-public final class DatavyuFileChooser extends JFileChooser {
+public final class DatavyuFileChooser {
+    private JFrame frame;
+    private FileDialog fileDialog;
+    private File selectedFile;
+    public DatavyuFileChooser() {
+        frame = new JFrame();
+        fileDialog = new FileDialog(frame);
+    }
 
     /**
      * Pops up an "Open File" file chooser dialog. Note that the text that
@@ -37,16 +49,21 @@ public final class DatavyuFileChooser extends JFileChooser {
      * JFileChooser.APPROVE_OPTION
      * JFileCHooser.ERROR_OPTION if an error occurs or the dialog is dismissed
      */
-    @Override
     public int showOpenDialog(final Component parent) {
-        this.setCurrentDirectory(new File(ConfigProperties.getInstance().getLastChosenDirectory()));
+        fileDialog.setMode(FileDialog.LOAD);
+        fileDialog.setTitle("Open a File");
+        fileDialog.setDirectory(new File(ConfigProperties.getInstance().getLastChosenDirectory()).getAbsolutePath());
+        fileDialog.setVisible(true);
 
-        this.setFileHidingEnabled(false);
+        String result = fileDialog.getFile();
+        String directory = fileDialog.getDirectory();
+        if (result == null) {
+            return JFileChooser.CANCEL_OPTION;
+        }
+        selectedFile = new File(directory + File.separator + result);
+        ConfigProperties.getInstance().setLastChosenDirectory(directory);
 
-        int result = super.showOpenDialog(parent);
-        ConfigProperties.getInstance().setLastChosenDirectory(this.getCurrentDirectory().getAbsolutePath());
-
-        return result;
+        return JFileChooser.APPROVE_OPTION;
     }
 
     /**
@@ -60,13 +77,40 @@ public final class DatavyuFileChooser extends JFileChooser {
      * JFileChooser.APPROVE_OPTION
      * JFileCHooser.ERROR_OPTION if an error occurs or the dialog is dismissed
      */
-    @Override
     public int showSaveDialog(final Component parent) {
-        this.setCurrentDirectory(new File(ConfigProperties.getInstance().getLastChosenDirectory()));
+        fileDialog.setMode(FileDialog.SAVE);
+        fileDialog.setTitle("Load a File");
+        fileDialog.setDirectory(new File(ConfigProperties.getInstance().getLastChosenDirectory()).getAbsolutePath());
+        fileDialog.setVisible(true);
 
-        int result = super.showSaveDialog(parent);
-        ConfigProperties.getInstance().setLastChosenDirectory(this.getCurrentDirectory().getAbsolutePath());
+        String result = fileDialog.getFile();
+        String directory = fileDialog.getDirectory();
+        if (result == null) {
+            return JFileChooser.CANCEL_OPTION;
+        }
+        selectedFile = new File(directory + File.separator + result);
+        ConfigProperties.getInstance().setLastChosenDirectory(directory);
 
-        return result;
+        return JFileChooser.APPROVE_OPTION;
+    }
+
+    public File getSelectedFile() {
+        return selectedFile;
+    }
+
+    public void setSelectedFile(File f) {
+        selectedFile = f;
+    }
+
+    public void setFileFilter(FilenameFilter ff) {
+        fileDialog.setFilenameFilter(ff);
+    }
+
+    public FilenameFilter getFileFilter() {
+        return fileDialog.getFilenameFilter();
+    }
+
+    public void setVisible(boolean v) {
+        fileDialog.setVisible(v);
     }
 }

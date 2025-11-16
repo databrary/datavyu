@@ -312,11 +312,11 @@
             </activation>
 
             <dependencies>
-                <dependency>
-                    <groupId>org.datavyu</groupId>
-                    <artifactId>quaqua-osx64</artifactId>
-                    <version>7.0.1</version>
-                </dependency>
+<!--                <dependency>-->
+<!--                    <groupId>org.datavyu</groupId>-->
+<!--                    <artifactId>quaqua-osx64</artifactId>-->
+<!--                    <version>7.0.1</version>-->
+<!--                </dependency>-->
                 <!--FFmpeg plugin 0.24 -->
                 <dependency>
                     <groupId>org.datavyu</groupId>
@@ -853,11 +853,11 @@
         <!-- Dependency resides in local maven repository on NYU server -->
         <!-- Could not update this dependency because https://mvnrepository.com/artifact/ch.randelshofer/quaqua/8.0 -->
         <!-- does not include the jar anymore 09/19/2017 -->
-        <dependency>
-            <groupId>org.datavyu</groupId>
-            <artifactId>quaqua-filechooser-only</artifactId>
-            <version>7.0.1</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.datavyu</groupId>-->
+<!--            <artifactId>quaqua-filechooser-only</artifactId>-->
+<!--            <version>7.0.1</version>-->
+<!--        </dependency>-->
 
         <!-- Connects java to an installed R program -->
         <!-- Artifactory: https://mvnrepository.com/artifact/com.github.jbytecode/RCaller -->

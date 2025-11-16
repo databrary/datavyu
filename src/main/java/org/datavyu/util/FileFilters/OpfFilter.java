@@ -16,26 +16,25 @@ package org.datavyu.util.FileFilters;
 
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 
 
 /**
  * File filter for Datavyu project archive files
  */
-public class OpfFilter extends FileFilter {
+public class OpfFilter implements FilenameFilter {
 
     public static final OpfFilter INSTANCE = new OpfFilter();
 
     private OpfFilter() {
     }
 
-    @Override
-    public boolean accept(final File file) {
-        return (file.getName().endsWith(".opf") || file.isDirectory());
-    }
-
-    @Override
     public String getDescription() {
         return "Datavyu project file (*.opf)";
     }
 
+    @Override
+    public boolean accept(File dir, String name) {
+        return name.endsWith(".opf");
+    }
 }

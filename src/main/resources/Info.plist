@@ -78,7 +78,6 @@
         <string>$JAVAROOT/repo/quicktime/QTJava/7/QTJava-7.jar</string>
         <string>$JAVAROOT/repo/com/google/collections/google-collections/1.0/google-collections-1.0.jar</string>
         <string>$JAVAROOT/repo/gnu/trove/2.1.0/trove-2.1.0.jar</string>
-        <string>$JAVAROOT/repo/ch/randelshofer/quaqua/quaqua-filechooser-only/7.0.1/quaqua-filechooser-only-7.0.1.jar</string>
         <string>$JAVAROOT/repo/ca/beq/jregistrykey/1.4.5/jregistrykey-1.4.5.jar</string>
         <string>$JAVAROOT/repo/uk/co/caprica/vlcj/3.0.1/vlcj-3.0.1.jar</string>
         <!--<string>$JAVAROOT/repo/org/vlc/libvlc-osx/2.0.1/libvlc-osx-2.0.1.jar</string>-->

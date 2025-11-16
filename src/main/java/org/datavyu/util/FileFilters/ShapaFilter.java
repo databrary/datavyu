@@ -16,12 +16,13 @@ package org.datavyu.util.FileFilters;
 
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 
 
 /**
  * File filter for Datavyu project files
  */
-public class ShapaFilter extends FileFilter {
+public class ShapaFilter implements FilenameFilter {
 
     /** Instance of a shapa filter */
     public static final ShapaFilter INSTANCE = new ShapaFilter();
@@ -29,11 +30,10 @@ public class ShapaFilter extends FileFilter {
     private ShapaFilter() {}
 
     @Override
-    public boolean accept(final File file) {
-        return (file.getName().endsWith(".shapa") || file.isDirectory());
+    public boolean accept(File dir, String name) {
+        return name.endsWith(".shapa");
     }
 
-    @Override
     public String getDescription() {
         return "Datavyu project files (*.shapa)";
     }

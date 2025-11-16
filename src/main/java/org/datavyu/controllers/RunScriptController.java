@@ -69,7 +69,6 @@ public final class RunScriptController extends SwingWorker<Object, String> {
      */
     public RunScriptController(JFrame parent) throws IOException {
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
-        fileChooser.addChoosableFileFilter(RbFilter.INSTANCE);
         fileChooser.setFileFilter(RbFilter.INSTANCE);
 
         int result = fileChooser.showOpenDialog(parent);

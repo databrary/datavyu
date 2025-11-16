@@ -55,7 +55,7 @@ public class MacOS {
     public static int getOSVersion() {
         try {
             String osVersion = System.getProperty("os.version");
-            return Integer.valueOf(osVersion.split("\\.")[1]); // get major version
+            return Integer.valueOf(osVersion.split("\\.")[0]); // get major version
         } catch (Exception e) {
             logger.error("Could not get major version number", e);
         }

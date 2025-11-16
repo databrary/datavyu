@@ -16,12 +16,13 @@ package org.datavyu.util.FileFilters;
 
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 
 
 /**
  * A file filter for CSV files.
  */
-public final class CellCsvFilter extends FileFilter {
+public final class CellCsvFilter implements FilenameFilter {
 
     public static final CellCsvFilter INSTANCE = new CellCsvFilter();
 
@@ -31,7 +32,6 @@ public final class CellCsvFilter extends FileFilter {
     /**
      * @return The description of the file filter.
      */
-    @Override
     public String getDescription() {
         return "Cell per row CSV file (*.csv)";
     }
@@ -43,7 +43,7 @@ public final class CellCsvFilter extends FileFilter {
      * @return true if the file is to be accepted, false otherwise.
      */
     @Override
-    public boolean accept(final File file) {
-        return (file.getName().endsWith(".csv") || file.isDirectory());
+    public boolean accept(File dir, String name) {
+        return name.endsWith(".opf");
     }
 }
