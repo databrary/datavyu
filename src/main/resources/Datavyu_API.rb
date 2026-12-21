@@ -31,19 +31,19 @@ require 'set'
 require 'rbconfig'
 require 'matrix'
 
-import 'org.datavyu.Datavyu'
-import 'org.datavyu.models.db.DataStore'
-import 'org.datavyu.models.db.MatrixCellValue'
-import 'org.datavyu.models.db.NominalCellValue'
-import 'org.datavyu.models.db.TextCellValue'
-import 'org.datavyu.models.db.CellValue'
-import 'org.datavyu.models.db.Variable'
-import 'org.datavyu.models.db.Cell'
-import 'org.datavyu.models.db.Argument'
-import 'org.datavyu.models.project.Project'
-import 'org.datavyu.controllers.SaveController'
-import 'org.datavyu.controllers.OpenController'
-import 'org.datavyu.controllers.project.ProjectController'
+java_import 'org.datavyu.Datavyu'
+java_import 'org.datavyu.models.db.DataStore'
+java_import 'org.datavyu.models.db.MatrixCellValue'
+java_import 'org.datavyu.models.db.NominalCellValue'
+java_import 'org.datavyu.models.db.TextCellValue'
+java_import 'org.datavyu.models.db.CellValue'
+java_import 'org.datavyu.models.db.Variable'
+java_import 'org.datavyu.models.db.Cell'
+java_import 'org.datavyu.models.db.Argument'
+java_import 'org.datavyu.models.project.Project'
+java_import 'org.datavyu.controllers.SaveController'
+java_import 'org.datavyu.controllers.OpenController'
+java_import 'org.datavyu.controllers.project.ProjectController'
 
 $debug = false
 # Prints the specified message if global variable #debug set true.
@@ -81,11 +81,11 @@ $sp = Datavyu.get_view
 # @!attribute db_cell
 #   @note MODIFY AT OWN RISK.
 #   @return native Datavyu object corresponding to this cell.
-# @!attribute parent
+# @!attribute _parent
 #   @note MODIFY AT OWN RISK.
 #   @return [RColumn] the column this cell belongs to
 class RCell
-  attr_accessor :ordinal, :onset, :offset, :arglist, :argvals, :db_cell, :parent
+  attr_accessor :ordinal, :onset, :offset, :arglist, :argvals, :db_cell, :_parent
 
   # @!visibility private
   # @note This method is not for general use, it is used only when creating
@@ -123,7 +123,7 @@ class RCell
       when 'ordinal'
         self.ordinal
       else
-        @arglist.include?(cname)? self.get_arg(cname) : raise("Failed to get the following code from cell #{self.ordinal} in column #{self.parent}: #{cname}")
+        @arglist.include?(cname)? self.get_arg(cname) : raise("Failed to get the following code from cell #{self.ordinal} in column #{self._parent}: #{cname}")
       end
     end
 
@@ -374,7 +374,7 @@ class RColumn
         c.onset = cell.getOnset
         c.offset = cell.getOffset
         c.db_cell = cell
-        c.parent = @name
+        c._parent = @name
         vals = Array.new
         if cell.getVariable.getRootNode.type == Argument::Type::MATRIX
           for val in cell.getCellValue().getArguments
@@ -413,7 +413,7 @@ class RColumn
         c.change_code(code, cell.get_arg(code)) if cell.arglist.include?(code)
       end
     end
-    c.parent = @name
+    c._parent = @name
     @cells << c
     return c
   end
@@ -879,7 +879,7 @@ def set_column(*args, sanitize_codes: true)
   for cell in var.cells
     # Copy the information from the ruby variable to the new cell
 
-    if cell.db_cell == nil or cell.parent != name
+    if cell.db_cell == nil or cell._parent != name
       cell.db_cell = var.db_var.createCell()
     end
 
@@ -1540,9 +1540,9 @@ def merge_columns(name, *cols)
 
 			for c in ocells
 				unless c.nil?
-					ncell.change_code(c.parent.downcase+"_ordinal", c.ordinal)
+					ncell.change_code(c._parent.downcase+"_ordinal", c.ordinal)
 					c.arglist.each do |a|
-						ncell.change_code(c.parent.downcase+"_"+a, c.get_code(a))
+						ncell.change_code(c._parent.downcase+"_"+a, c.get_code(a))
 					end
 				end
 			end

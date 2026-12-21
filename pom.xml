@@ -5,7 +5,7 @@
     <groupId>org.datavyu</groupId>
     <artifactId>datavyu</artifactId>
     <packaging>jar</packaging>
-    <version>1.5.3</version>
+    <version>1.5.4</version>
     <name>Datavyu</name>
     <url>https://datavyu.org</url>
 
@@ -732,7 +732,8 @@
         <dependency>
             <groupId>org.jruby</groupId>
             <artifactId>jruby-complete</artifactId>
-            <version>9.1.13.0</version>
+<!--            <version>9.1.13.0</version>-->
+            <version>9.4.14.0</version>
         </dependency>
 
         <!-- Note, need to remove this because it is not actively developed anymore, last version 1.0.3 from 2010 -->

@@ -1,3 +1,11 @@
+# Datavyu 1.5.4 Release Notes
+## 11/16/2025
+### Noteable Changes
+* Removed Quaqua dependency as it no longer exists
+* Fixed Native MacOS player so it functions in Tahoe
+* Use native file choosers for opening/saving files
+  * Note: Videos still use the old file chooser because plugin selection cannot be implemented in the native window
+
 # Datavyu 1.5.3 Release Notes
 ## 02/07/2022
 ### Notable Changes

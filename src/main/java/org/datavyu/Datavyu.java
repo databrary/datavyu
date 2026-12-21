@@ -52,6 +52,21 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
     }
 
     /** Logger for this class */
+    static {
+        String logDir;
+        switch (getPlatform()) {
+            case MAC:
+                logDir = System.getProperty("user.home") + "/Library/Application Support/Datavyu/logs";
+                System.setProperty("datavyu.logdir", logDir);
+                break;
+            case WINDOWS:
+                logDir = System.getenv("APPDATA") + "/datavyu";
+                System.setProperty("datavyu.logdir", logDir);
+                break;
+            default:
+                break;
+        }
+    }
     private static Logger logger = LogManager.getLogger(Datavyu.class);
 
     /** The desired minimum initial width */
@@ -82,7 +97,7 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
         logger.info("Working directory is: " + System.getProperty("user.dir"));
         logger.info("Class path is: " + System.getProperty("java.class.path"));
         logger.info("The java library path is: " + System.getProperty("java.library.path"));
-
+        String logDir;
         switch (getPlatform()) {
             case MAC:
                 logger.info("Detected platform: MAC");
@@ -90,10 +105,13 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
                     osxPressAndHoldEnabled = true;
                     MacOS.setOSXPressAndHoldValue(false);
                 }
+                logDir = System.getProperty("user.home") + "/Library/Application Support/Datavyu/logs";
+                System.setProperty("userApp.root", logDir);
                 break;
 
             case WINDOWS:
-                // nothing to do here
+                logDir = System.getenv("APPDATA") + "/datavyu";
+                System.setProperty("userApp.root", logDir);
                 break;
 
             default:
