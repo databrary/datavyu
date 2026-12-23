@@ -2,8 +2,9 @@ package org.datavyu.util.FileFilters;
 
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 
-public class JSONFilter extends FileFilter {
+public class JSONFilter implements FilenameFilter {
 
     public static final JSONFilter INSTANCE = new JSONFilter();
 
@@ -12,7 +13,6 @@ public class JSONFilter extends FileFilter {
     /**
      * @return The description of the file filter.
      */
-    @Override
     public String getDescription() {
         return "JavaScript Object Notation (*.json)";
     }
@@ -24,7 +24,7 @@ public class JSONFilter extends FileFilter {
      * @return true if the file is to be accepted, false otherwise.
      */
     @Override
-    public boolean accept(final File file) {
-        return (file.getName().endsWith(".json") || file.isDirectory());
+    public boolean accept(File dir, String name) {
+        return name.endsWith(".opf");
     }
 }

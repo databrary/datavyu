@@ -778,7 +778,7 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
         ProjectController projectController = getSpreadsheetPanel().getProjectController();
         String postFix = projectController.isChanged() ? "  *" : "  ";
         String extension = "";
-        final FileFilter lastSaveOption = projectController.getLastSaveOption();
+        final FilenameFilter lastSaveOption = projectController.getLastSaveOption();
 
         if (lastSaveOption instanceof ShapaFilter) {
             extension = ".shapa";
@@ -897,10 +897,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void saveAs() {
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
 
-        fileChooser.addChoosableFileFilter(MobdFilter.INSTANCE);
-        fileChooser.addChoosableFileFilter(OpfFilter.INSTANCE);
-
-        fileChooser.setAcceptAllFileFilterUsed(false);
         fileChooser.setFileFilter(OpfFilter.INSTANCE);
 
         int result = fileChooser.showSaveDialog(getComponent());
@@ -954,7 +950,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void exportToJSON(){
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
 
-        fileChooser.addChoosableFileFilter(JSONFilter.INSTANCE);
         fileChooser.setFileFilter(JSONFilter.INSTANCE);
 
         int result = fileChooser.showSaveDialog(getComponent());
@@ -998,7 +993,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void importJSONToSpreadsheet(){
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
 
-        fileChooser.addChoosableFileFilter(JSONFilter.INSTANCE);
         fileChooser.setFileFilter(JSONFilter.INSTANCE);
 
         int result = fileChooser.showOpenDialog(getComponent());
@@ -1048,7 +1042,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void exportFile() {
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
 
-        fileChooser.addChoosableFileFilter(CellCsvFilter.INSTANCE);
         fileChooser.setFileFilter(CellCsvFilter.INSTANCE);
 
         int result = fileChooser.showSaveDialog(getComponent());
@@ -1090,7 +1083,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void exportFileByFrame() {
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
 
-        fileChooser.addChoosableFileFilter(FrameCsvFilter.INSTANCE);
         fileChooser.setFileFilter(FrameCsvFilter.INSTANCE);
 
         int result = fileChooser.showSaveDialog(getComponent());
@@ -1137,7 +1129,7 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
         try {
             SaveController saveController = new SaveController();
 
-            FileFilter filter = fileChooser.getFileFilter();
+            FilenameFilter filter = fileChooser.getFileFilter();
 
             if (filter instanceof CsvFilter) {
                 String dbFileName = fileChooser.getSelectedFile().getName();
@@ -1231,7 +1223,7 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
         try {
             SaveController saveController = new SaveController();
 
-            FileFilter filter = fc.getFileFilter();
+            FilenameFilter filter = fc.getFileFilter();
 
             if (filter instanceof CsvFilter) {
                 String dbFileName = fc.getSelectedFile().getName();
@@ -1339,9 +1331,6 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
     public void open() {
 
         DatavyuFileChooser fileChooser = new DatavyuFileChooser();
-
-        fileChooser.addChoosableFileFilter(ShapaFilter.INSTANCE);
-        fileChooser.addChoosableFileFilter(OpfFilter.INSTANCE);
 
         fileChooser.setFileFilter(OpfFilter.INSTANCE);
         int result = fileChooser.showOpenDialog(getComponent());
@@ -2899,7 +2888,7 @@ public final class DatavyuView extends FrameView implements FileDropEventListene
 
 
             setProgress(0);
-            FileFilter filter = fileChooser.getFileFilter();
+            FilenameFilter filter = fileChooser.getFileFilter();
             setProgress(10);
             OpenController openController;
 

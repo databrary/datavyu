@@ -44,6 +44,7 @@ import org.jdesktop.application.ResourceMap;
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -89,7 +90,7 @@ public final class ProjectController {
     private boolean newProject;
 
     /** Last option used for saving */
-    private FileFilter lastSaveOption;
+    private FilenameFilter lastSaveOption;
 
     /**
      * Default constructor.
@@ -117,7 +118,7 @@ public final class ProjectController {
      *
      * @param saveOption The latest option used for "saving".
      */
-    public void setLastSaveOption(final FileFilter saveOption) {
+    public void setLastSaveOption(final FilenameFilter saveOption) {
         lastSaveOption = saveOption;
     }
 
@@ -125,7 +126,7 @@ public final class ProjectController {
      *
      * @return The last "saved" option used when saving.
      */
-    public FileFilter getLastSaveOption() {
+    public FilenameFilter getLastSaveOption() {
         return lastSaveOption;
     }
 

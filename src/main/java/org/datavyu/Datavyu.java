@@ -14,7 +14,6 @@
  */
 package org.datavyu;
 
-import ch.randelshofer.quaqua.QuaquaManager;
 import com.brsanthu.googleanalytics.GoogleAnalytics;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.logging.log4j.LogManager;
@@ -53,6 +52,21 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
     }
 
     /** Logger for this class */
+    static {
+        String logDir;
+        switch (getPlatform()) {
+            case MAC:
+                logDir = System.getProperty("user.home") + "/Library/Application Support/Datavyu/logs";
+                System.setProperty("datavyu.logdir", logDir);
+                break;
+            case WINDOWS:
+                logDir = System.getenv("APPDATA") + "/datavyu";
+                System.setProperty("datavyu.logdir", logDir);
+                break;
+            default:
+                break;
+        }
+    }
     private static Logger logger = LogManager.getLogger(Datavyu.class);
 
     /** The desired minimum initial width */
@@ -83,24 +97,21 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
         logger.info("Working directory is: " + System.getProperty("user.dir"));
         logger.info("Class path is: " + System.getProperty("java.class.path"));
         logger.info("The java library path is: " + System.getProperty("java.library.path"));
-
+        String logDir;
         switch (getPlatform()) {
             case MAC:
                 logger.info("Detected platform: MAC");
-                // Load library for look and feel under Mac OSX
-                try {
-                    NativeLibraryLoader.extractAndLoad("quaqua64");
-                } catch (Exception e) {
-                    logger.error("Could not load library quaqua64 for mac OS " + e);
-                }
                 if (MacOS.isOSXPressAndHoldEnabled()) {
                     osxPressAndHoldEnabled = true;
                     MacOS.setOSXPressAndHoldValue(false);
                 }
+                logDir = System.getProperty("user.home") + "/Library/Application Support/Datavyu/logs";
+                System.setProperty("userApp.root", logDir);
                 break;
 
             case WINDOWS:
-                // nothing to do here
+                logDir = System.getenv("APPDATA") + "/datavyu";
+                System.setProperty("userApp.root", logDir);
                 break;
 
             default:
@@ -169,10 +180,6 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
      * @param args The command line arguments passed to Datavyu.
      */
     public static void main(final String[] args) {
-        // If we are running on a MAC set system properties
-        if (Datavyu.getPlatform() == Platform.MAC) {
-            System.setProperty("Quaqua.jniIsPreloaded", "true");
-        }
         launch(Datavyu.class, args);
     }
 
@@ -789,11 +796,6 @@ public final class Datavyu extends SingleFrameApplication implements KeyEventDis
 
         switch (getPlatform()) {
             case MAC:
-                try {
-                    UIManager.setLookAndFeel(QuaquaManager.getLookAndFeel());
-                } catch (UnsupportedLookAndFeelException e) {
-                    logger.error("Failed to set Quaqua LNF " + e);
-                }
                 MacOS.loadCompileHandler();
                 break;
             case WINDOWS:

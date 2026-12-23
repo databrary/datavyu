@@ -723,7 +723,6 @@ public final class SpreadSheetPanel extends JPanel implements DataStoreListener,
         }
         logger.info(source + ", " + destination);
 
-
         synchronized(this.getTreeLock()) {
             // Reorder the columns vector
             SpreadsheetColumn sourceColumn = columns.get(source);

@@ -16,12 +16,13 @@ package org.datavyu.util.FileFilters;
 
 import javax.swing.filechooser.FileFilter;
 import java.io.File;
+import java.io.FilenameFilter;
 
 
 /**
  * A file filter for ruby files.
  */
-public class RFilter extends FileFilter {
+public class RFilter implements FilenameFilter {
 
     public static final RFilter INSTANCE = new RFilter();
 
@@ -31,7 +32,6 @@ public class RFilter extends FileFilter {
     /**
      * @return The description of the file filter.
      */
-    @Override
     public String getDescription() {
         return "R file";
     }
@@ -43,7 +43,7 @@ public class RFilter extends FileFilter {
      * @return true if the file is to be accepted, false otherwise.
      */
     @Override
-    public boolean accept(final File file) {
-        return (file.getName().endsWith(".r") || file.getName().endsWith(".R") || file.isDirectory());
+    public boolean accept(File dir, String name) {
+        return name.endsWith(".r") || name.endsWith(".R");
     }
 }

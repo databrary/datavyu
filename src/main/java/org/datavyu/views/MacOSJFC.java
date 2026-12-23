@@ -23,6 +23,7 @@ public class MacOSJFC extends BaseJFC {
     protected JDialog createDialog(final Component parent) {
         JDialog dialog = super.createDialog(parent);
 
+
         JLabel pluginSelect = new JLabel();
         pluginSelect.setText("Plugin:");
         pluginSelect.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -68,7 +69,7 @@ public class MacOSJFC extends BaseJFC {
             pluginPanel.add(blankPanel, c);
         }
 
-        JPanel inputPanel = (JPanel) getComponent(2);
+        JPanel inputPanel = (JPanel) getComponent(4);
         Component[] origs = inputPanel.getComponents();
 
         inputPanel.removeAll();

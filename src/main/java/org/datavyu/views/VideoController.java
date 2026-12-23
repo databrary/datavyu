@@ -933,7 +933,7 @@ public final class VideoController extends DatavyuDialog
         gridButtonPanel.add(jumpByButton, NUM_PAD_KEY_SIZE);
         //Go back text field
         jumpByTextField.setHorizontalAlignment(SwingConstants.CENTER);
-        jumpByTextField.setText("00:00:05:000");
+        jumpByTextField.setText("00:00:01:000");
         jumpByTextField.setName("jumpByTextField");
         gridButtonPanel.add(makeLabelAndTextFieldPanel(new JLabel("Jump by"), jumpByTextField),
                 WIDE_TEXT_FIELD_SIZE);

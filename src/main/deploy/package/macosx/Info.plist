@@ -59,9 +59,9 @@
   <key>JVMMainClassName</key>
   <string>org.datavyu.Datavyu</string>
   <key>JVMAppClasspath</key>
-  <string>lib/libNativeOSXCanvas-0.92.jar lib/quaqua-filechooser-only-7.0.1.jar lib/appframework-1.0.3.jar lib/swing-worker-1.1.jar lib/swing-layout-1.0.3.jar lib/quaqua-osx64-7.0.1.jar lib/jna-5.2.0.jar lib/jruby-complete-9.1.13.0.jar lib/snakeyaml-1.18.jar llib/miglayout-3.7.4-swing.jar lib/commons-io-2.5.jar lib/AppleJavaExtensions-1.4.jar lib/commons-lang3-3.6.jar lib/RCaller-3.0.jar lib/log4j-api-2.11.2.jar lib/jackson-annotations-2.9.9.jar lib/guava-27.1-jre.jar lib/ffmpeg-plugin-0.24-mac.jar lib/log4j-core-2.11.2.jar lib/commons-text-1.2.jar lib/jna-platform-5.2.0.jar lib/jackson-databind-2.9.9.2.jar lib/google-analytics-java-2.0.0.jar lib/jackson-core-2.9.9.jar </string>
+  <string>lib/libNativeOSXCanvas-0.907.jar lib/appframework-1.0.3.jar lib/swing-worker-1.1.jar lib/swing-layout-1.0.3.jar lib/jna-5.2.0.jar lib/jruby-complete-9.1.13.0.jar lib/snakeyaml-1.18.jar llib/miglayout-3.7.4-swing.jar lib/commons-io-2.5.jar lib/AppleJavaExtensions-1.4.jar lib/commons-lang3-3.6.jar lib/RCaller-3.0.jar lib/log4j-api-2.11.2.jar lib/jackson-annotations-2.9.9.jar lib/guava-27.1-jre.jar lib/ffmpeg-plugin-0.24-mac.jar lib/log4j-core-2.11.2.jar lib/commons-text-1.2.jar lib/jna-platform-5.2.0.jar lib/jackson-databind-2.9.9.2.jar lib/google-analytics-java-2.0.0.jar lib/jackson-core-2.9.9.jar </string>
   <key>JVMMainJarName</key>
-  <string>datavyu-1.5.2-jfx.jar</string>
+  <string>datavyu-1.5.4-jfx.jar</string>
   <key>JVMPreferencesID</key>
   <string>org/datavyu</string>
   <key>JVMOptions</key>
